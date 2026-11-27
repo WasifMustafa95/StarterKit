@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StarterApp.Common.Widgets.PrimaryButton"
+             x:Name="this">
+
+    <Button Text="{Binding Text, Source={x:Reference this}}"
+            Command="{Binding Command, Source={x:Reference this}}"
+            TextColor="{StaticResource White}"
+            FontSize="20"
+            FontFamily="PoppinsSemibold"
+            CornerRadius="20"
+            HeightRequest="55"
+            HorizontalOptions="Fill">
+        <Button.Background>
+            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Color="#8A2BE2" Offset="0.0" />
+                <GradientStop Color="#A855F7" Offset="0.5" />
+                <GradientStop Color="#4F7DFF" Offset="1.0" />
+            </LinearGradientBrush>
+        </Button.Background>
+    </Button>
+
+</ContentView>

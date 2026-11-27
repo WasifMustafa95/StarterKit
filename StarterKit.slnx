@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="Application/Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="Presentation/StarterAPI/StarterAPI.csproj" />
+    <Project Path="Presentation/StarterApp/StarterApp.csproj" Id="5a31bebd-aec1-4693-abd8-f5014f7807f5">
+      <Deploy Solution="Debug|*" />
+    </Project>
+    <Project Path="Presentation/StarterWeb/starterweb.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/Shared.csproj" />
+  </Folder>
+</Solution>

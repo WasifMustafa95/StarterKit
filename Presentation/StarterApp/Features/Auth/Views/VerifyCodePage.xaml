@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StarterApp.Features.Auth.Views.VerifyCodePage"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             xmlns:pinview="clr-namespace:PINView.Maui;assembly=PINView.Maui"
+             xmlns:widgets="clr-namespace:StarterApp.Common.Widgets"
+             Padding="20,20"
+             BackgroundColor="{StaticResource MainBackground}">
+
+    <Grid RowDefinitions="20,100,50,40,60,Auto"
+          RowSpacing="15">
+
+        <Image Grid.Row="0"
+               HorizontalOptions="End">
+            <Image.Source>
+                <FontImageSource FontFamily="FontAwesomeSolid" Glyph="close" Color="{StaticResource Gray950}" Size="14"/>
+            </Image.Source>
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
+
+        <Image Grid.Row="1"
+               Source="dotnet_bot.png"
+               Aspect="Fill"
+               HorizontalOptions="Start"/>
+
+        <Label Grid.Row="2"
+               Text="Verify your email address"
+               TextColor="{StaticResource Black}"
+               HorizontalOptions="Start"
+               VerticalOptions="Center"
+               FontSize="20"/>
+
+        <Label Grid.Row="3"
+               TextColor="{StaticResource MainTextColor}"
+               FontSize="16">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="We've sent a verification code to "/>
+                    <Span Text="{Binding Email}" FontAttributes="Bold" />
+                    <Span Text=". Please enter the code to continue."/>
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+
+        <pinview:PINView Grid.Row="4"
+                         BoxShape="Square"
+                         PINLength="6"
+                         BoxSpacing="10"
+                         HorizontalOptions="Center"
+                         PINValue="{Binding Code, Mode=TwoWay}"
+                         PINEntryCompletedCommand="{Binding PinCompleteCommand}"
+                         BoxBorderColor="{StaticResource ControlBackground}"
+                         BoxFocusColor="{StaticResource BlueBackground}"
+                         Color="{StaticResource MainTextColor}"/>
+
+        <Grid Grid.Row="5"
+              RowDefinitions="60,60"
+              RowSpacing="20"
+              Padding="10,20">
+        
+            <Button Grid.Row="0"
+                    BorderColor="{StaticResource BlueBackground}"
+                    BorderWidth="2"
+                    Text="{Binding ResendText}"
+                    IsEnabled="{Binding CanResend}"
+                    TextColor="{StaticResource BlueBackground}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    BackgroundColor="Transparent"
+                    CornerRadius="10"
+                    Command="{Binding ResendCommand}"/>
+
+            <widgets:PrimaryButton Grid.Row="1"
+                                   Text="Continue"
+                                   IsEnabled="{Binding CanContinue}"
+                                   Command="{Binding ContinueCommand}"/>
+        </Grid>
+
+        <skia:SKLottieView Grid.RowSpan="6"
+                           Source="loader.json"
+                           RepeatCount="-1"
+                           IsAnimationEnabled="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="300"
+                           HeightRequest="300" />
+
+    </Grid>
+    
+</ContentPage>

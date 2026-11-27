@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:behaviors="clr-namespace:StarterApp.Common.Behaviors"
+             xmlns:vm="clr-namespace:StarterApp.Features.Auth.ViewModels"
+             xmlns:widgets="clr-namespace:StarterApp.Common.Widgets"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             x:Class="StarterApp.Features.Auth.Views.AuthenticationPage"
+             HideSoftInputOnTapped="True"
+             BackgroundColor="{StaticResource MainBackground}">
+
+    <ContentPage.Behaviors>
+        <behaviors:SwitchBehavior IsRegister="{Binding IsRegister, Mode=OneWay}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="280,*">
+
+        <Grid Grid.Row="0"
+              BackgroundColor="{StaticResource MainBackground}"
+              Padding="20,20,20,0"
+              RowSpacing="40"
+              RowDefinitions="140,60">
+
+            <VerticalStackLayout Grid.Row="0">
+
+                <Image Source="dotnet_bot.png"
+                       HorizontalOptions="Center"
+                       HeightRequest="110"
+                       WidthRequest="110"
+                       Aspect="AspectFit"/>
+
+                <Label HorizontalOptions="Center"
+                       FontSize="30">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Starter" TextColor="{StaticResource Black}" FontFamily="PoppinsBold"/>
+                            <Span Text="App" TextColor="#8A2BE2" FontFamily="PoppinsBold"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                BackgroundColor="{StaticResource InActiveSwipeBackgroundColor}"
+                Padding="5"
+                Stroke="{StaticResource MainBackground}"
+                StrokeShape="RoundRectangle 20"
+                VerticalOptions="Fill"
+                HorizontalOptions="Fill">
+
+                <Grid x:Name="switchGrid" ColumnDefinitions="*,*">
+
+                    <Border x:Name="fieldBorder"
+                        ZIndex="0"
+                        AnchorX="0"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Fill"
+                        StrokeShape="RoundRectangle 17.5"
+                        StrokeThickness="0"
+                        BackgroundColor="{StaticResource White}"/>
+
+                    <Border Grid.Column="0"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 17.5"
+                        BackgroundColor="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ReturnToLoginCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="loginLabel"
+                           Text="Login"
+                           TextColor="{StaticResource ActiveSwipeColor}"
+                           FontSize="18"
+                           FontFamily="PoppinsSemibold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        StrokeShape="RoundRectangle 17.5"
+                        StrokeThickness="0"
+                        BackgroundColor="Transparent">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ReturnToRegisterCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="registerLabel"
+                           Text="Sign up"
+                           TextColor="{StaticResource InActiveSwipeColor}"
+                           FontSize="18"
+                           FontFamily="PoppinsSemibold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+        </Grid>
+
+        <Grid x:Name="loginLayout"
+              Grid.Row="1"
+              IsVisible="True"
+              BackgroundColor="White"
+              RowDefinitions="80,80,30,60"
+              RowSpacing="10"
+              Padding="20,40,20,60">
+
+            <widgets:IconEntry Grid.Row="0"
+                               Icon="&#xf015;"
+                               Text="{Binding LoginUsernameOrEmail}"
+                               Placeholder="Username or Email"
+                               ReturnType="Next"
+                               ErrorMessage="{Binding LoginErrors[LoginUsernameOrEmail]}"/>
+
+            <widgets:IconEntry Grid.Row="1"
+                               Icon="&#xf084;"
+                               Text="{Binding LoginPassword}"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               ReturnType="Done"
+                               ErrorMessage="{Binding LoginErrors[LoginPassword]}"/>
+
+            <Label Grid.Row="2"
+                   Text="Forgot password?"
+                   FontFamily="InterMedium"
+                   TextColor="{StaticResource Purple}"
+                   HorizontalOptions="End"
+                   FontSize="14">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <widgets:PrimaryButton Grid.Row="3"
+                                   Text="Login"
+                                   Command="{Binding LoginCommand}"/>
+
+        </Grid>
+
+        <Grid x:Name="signupLayout"
+              Grid.Row="1"
+              Opacity="0"
+              BackgroundColor="White"
+              IsVisible="False"
+              RowDefinitions="80,80,80,80,60"
+              RowSpacing="10"
+              Padding="20,40,20,60">
+
+            <widgets:IconEntry Grid.Row="0"
+                               Icon="envelope"
+                               Text="{Binding Email}"
+                               Placeholder="Email"
+                               ReturnType="Next"
+                               ErrorMessage="{Binding RegisterErrors[Email]}"/>
+
+            <widgets:IconEntry Grid.Row="1"
+                               Icon="user"
+                               Text="{Binding Username}"
+                               Placeholder="Username"
+                               ReturnType="Next"
+                               ErrorMessage="{Binding RegisterErrors[Username]}"/>
+
+            <widgets:IconEntry Grid.Row="2"
+                               Icon="key"
+                               Text="{Binding Password}"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               ReturnType="Next"
+                               ErrorMessage="{Binding RegisterErrors[Password]}"/>
+
+            <widgets:IconEntry Grid.Row="3"
+                               Icon="key"
+                               Text="{Binding ConfirmPassword}"
+                               Placeholder="Confirm Password"
+                               IsPassword="True"
+                               ReturnType="Done"
+                               ErrorMessage="{Binding RegisterErrors[ConfirmPassword]}"/>
+
+            <widgets:PrimaryButton Grid.Row="4"
+                                   Text="Sign up"
+                                   Command="{Binding RegisterCommand}"/>
+
+        </Grid>
+
+        <skia:SKLottieView Grid.RowSpan="2"
+                           Source="loader.json"
+                           RepeatCount="-1"
+                           IsAnimationEnabled="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="300"
+                           HeightRequest="300" />
+
+    </Grid>
+</ContentPage>

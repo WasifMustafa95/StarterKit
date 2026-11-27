@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="StarterApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:StarterApp"
+    xmlns:auth="clr-namespace:StarterApp.Features.Auth.Views"
+    xmlns:dashboard="clr-namespace:StarterApp.Features.Dashboard.Views"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{StaticResource MainBackground}"
+    Shell.TabBarForegroundColor="#6C4DFF"
+    Shell.TabBarTitleColor="#6C4DFF"
+    Shell.TabBarUnselectedColor="#7A7E98">
+
+    <ShellContent ContentTemplate="{DataTemplate auth:StartupPage}" Route="Startup" />
+
+    <ShellContent
+         Title="Home"
+         ContentTemplate="{DataTemplate auth:AuthenticationPage}"
+         Route="MainPage"/>
+
+    <TabBar Route="MainTabs">
+
+        <Tab Title="Home">
+            <Tab.Icon>
+                <FontImageSource
+                 FontFamily="FontAwesomeSolid"
+                 Glyph="&#xf015;"
+                 Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+        </Tab>
+
+        <Tab Title="Stats">
+            <Tab.Icon>
+                <FontImageSource
+                 FontFamily="FontAwesomeSolid"
+                 Glyph="&#xf073;"
+                 Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+        </Tab>
+
+        <Tab Title="Reports">
+            <Tab.Icon>
+                <FontImageSource
+                 FontFamily="FontAwesomeSolid"
+                 Glyph="&#xf080;"
+                 Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+        </Tab>
+
+        <Tab Title="Settings">
+            <Tab.Icon>
+                <FontImageSource
+                 FontFamily="FontAwesomeSolid"
+                 Glyph="&#xf007;"
+                 Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

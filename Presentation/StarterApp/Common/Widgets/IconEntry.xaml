@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StarterApp.Common.Widgets.IconEntry"
+             x:Name="this">
+
+    <Grid RowDefinitions="60,20"
+          RowSpacing="1"
+          Margin="0,0,0,5">
+
+        <Border Grid.Row="0" 
+                Stroke="{StaticResource ControlBackground}"
+                BackgroundColor="{StaticResource MainBackground}"
+                StrokeShape="RoundRectangle 20"
+                HeightRequest="60">
+
+            <Grid ColumnDefinitions="50,*,50" Padding="10,5,10,5">
+                <Image Grid.Column="0" VerticalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource FontFamily="FontAwesomeSolid" 
+                                         Glyph="{Binding Icon, Source={x:Reference this}}" 
+                                         Color="{StaticResource MainTextColor}" 
+                                         Size="18"/>
+                    </Image.Source>
+                </Image>
+
+                <Entry x:Name="InternalEntry"
+                       Grid.Column="1"
+                       Text="{Binding Text, Source={x:Reference this}}"
+                       Placeholder="{Binding Placeholder, Source={x:Reference this}}"
+                       IsPassword="{Binding IsPassword, Source={x:Reference this}}"
+                       BackgroundColor="Transparent"
+                       TextColor="{StaticResource Black}"
+                       PlaceholderColor="{StaticResource PlaceholderColor}"
+                       FontSize="16"
+                       FontFamily="InterMedium"
+                       ReturnType="{Binding ReturnType, Source={x:Reference this}}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Fill"/>
+
+                <!-- Password Toggle (Only shows if IsPassword is true) -->
+                <Image Grid.Column="2"
+                       IsVisible="{Binding IsPassword, Source={x:Reference this}}"
+                       VerticalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource x:Name="ToggleIcon"
+                                         FontFamily="FontAwesomeSolid" 
+                                         Glyph="eye" 
+                                         Color="{StaticResource MainTextColor}" 
+                                         Size="18"/>
+                    </Image.Source>
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTogglePasswordClicked"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
+        </Border>
+
+        <Label Grid.Row="1"
+               Text="{Binding ErrorMessage, Source={x:Reference this}}"
+               TextColor="Red"
+               FontSize="12"
+               FontFamily="InterMedium"
+               Margin="10,0,0,0"
+               HorizontalOptions="Fill"
+               LineBreakMode="WordWrap">
+
+            <Label.Triggers>
+                <DataTrigger TargetType="Label"
+                             Binding="{Binding ErrorMessage, Source={x:Reference this}}"
+                             Value="{x:Null}">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+
+                <DataTrigger TargetType="Label"
+                             Binding="{Binding ErrorMessage, Source={x:Reference this}}"
+                             Value="">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+            </Label.Triggers>
+
+        </Label>
+    </Grid>
+
+</ContentView>
