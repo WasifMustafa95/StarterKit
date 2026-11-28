@@ -18,10 +18,13 @@ using StarterApp.Core.Base;
 using StarterApp.Core.Interfaces;
 using StarterApp.Features.Auth.Interfaces;
 using StarterApp.Features.Auth.Validators;
+using StarterApp.Common.Constants;
 
 namespace StarterApp.Features.Auth.ViewModels
 {
-    public partial class AuthenticationViewModel(IAuthService authService) : BaseViewModel
+    public partial class AuthenticationViewModel(IAuthService authService, 
+                                                 IUserDeviceService userDeviceService,
+                                                 ISecureStorageService secureStorageService) : BaseViewModel
     {
         //Toggle between login and register
         [ObservableProperty]
@@ -90,6 +93,8 @@ namespace StarterApp.Features.Auth.ViewModels
                 }
 
                 LoginPassword = string.Empty;
+
+                await RegisterUserDeviceAsync();
 
                 // Navigate to main app page
                 await Shell.Current.GoToAsync("//MainTabs");
@@ -193,6 +198,24 @@ namespace StarterApp.Features.Auth.ViewModels
         async Task ForgotPassword()
         {
             await Shell.Current.GoToAsync("ForgotPasswordPage");
+        }
+
+        private async Task RegisterUserDeviceAsync()
+        {
+            var installationId = await secureStorageService.GetAsync(GlobalConstants.InstallationId);
+
+            var request = new RegisterUserDeviceRequest
+            {
+                DeviceToken = string.Empty, // Need to implement this
+                Platform = DeviceInfo.Platform == Microsoft.Maui.Devices.DevicePlatform.Android
+                            ? Shared.Enums.DevicePlatform.Android
+                            : Shared.Enums.DevicePlatform.iOS,
+                DeviceId = installationId,
+                DeviceName = DeviceInfo.Name,
+                AppVersion = AppInfo.Current.VersionString
+            };
+
+            await userDeviceService.RegisterDeviceAsync(request);
         }
 
     }

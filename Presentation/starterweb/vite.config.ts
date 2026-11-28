@@ -3,7 +3,7 @@ import plugin from '@vitejs/plugin-react';
 import { Agent } from 'node:https';
 import { getCACertificates } from 'node:tls';
 
-const target = process.env.STARTER_API_URL ?? 'https://localhost:7024';
+const target = process.env.STARTER_API_URL ?? 'http://localhost:5272';
 
 // https://vitejs.dev/config/
 export default defineConfig({
