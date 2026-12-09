@@ -4,11 +4,7 @@
   "identity": "Axenory.StarterKit.Solution",
   "name": "StarterKit – API, MAUI and React",
   "shortName": "starterkit",
-  "classifications": [
-    "Web",
-    "MAUI",
-    "React"
-  ],
+  "classifications": ["Web", "MAUI", "React"],
   "tags": {
     "type": "solution",
     "language": "C#"
@@ -16,81 +12,60 @@
   "sourceName": "StarterKit",
   "preferNameDirectory": true,
   "symbols": {
-    "api": {
+    "lowerProjectName": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": {
+        "source": "name",
+        "toLower": true
+      }
+    },
+    "apiProjectName": {
       "type": "generated",
       "generator": "join",
       "parameters": {
         "symbols": [
-          {
-            "type": "ref",
-            "value": "name"
-          },
-          {
-            "type": "const",
-            "value": "API"
-          }
+          { "type": "ref", "value": "name" },
+          { "type": "const", "value": "API" }
         ],
         "separator": ""
       },
       "replaces": "StarterAPI",
       "fileRename": "StarterAPI"
     },
-    "mobile": {
+    "mobileProjectName": {
       "type": "generated",
       "generator": "join",
       "parameters": {
         "symbols": [
-          {
-            "type": "ref",
-            "value": "name"
-          },
-          {
-            "type": "const",
-            "value": "App"
-          }
+          { "type": "ref", "value": "name" },
+          { "type": "const", "value": "App" }
         ],
         "separator": ""
       },
       "replaces": "StarterApp",
       "fileRename": "StarterApp"
     },
-    "lowerName": {
-      "type": "derived",
-      "sourceVariable": "name",
-      "valueTransform": "lowerCase"
-    },
-    "web": {
+    "webProjectName": {
       "type": "generated",
       "generator": "join",
       "parameters": {
         "symbols": [
-          {
-            "type": "ref",
-            "value": "lowerName"
-          },
-          {
-            "type": "const",
-            "value": "web"
-          }
+          { "type": "ref", "value": "lowerProjectName" },
+          { "type": "const", "value": "web" }
         ],
         "separator": ""
       },
       "replaces": "starterweb",
       "fileRename": "starterweb"
     },
-    "android": {
+    "mobilePackageName": {
       "type": "generated",
       "generator": "join",
       "parameters": {
         "symbols": [
-          {
-            "type": "ref",
-            "value": "lowerName"
-          },
-          {
-            "type": "const",
-            "value": "app"
-          }
+          { "type": "ref", "value": "lowerProjectName" },
+          { "type": "const", "value": "app" }
         ],
         "separator": ""
       },
