@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Wasif Mustafa",
+  "identity": "Axenory.StarterKit.Solution",
+  "name": "StarterKit – API, MAUI and React",
+  "shortName": "starterkit",
+  "classifications": [
+    "Web",
+    "MAUI",
+    "React"
+  ],
+  "tags": {
+    "type": "solution",
+    "language": "C#"
+  },
+  "sourceName": "StarterKit",
+  "preferNameDirectory": true,
+  "symbols": {
+    "api": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "ref",
+            "value": "name"
+          },
+          {
+            "type": "const",
+            "value": "API"
+          }
+        ],
+        "separator": ""
+      },
+      "replaces": "StarterAPI",
+      "fileRename": "StarterAPI"
+    },
+    "mobile": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "ref",
+            "value": "name"
+          },
+          {
+            "type": "const",
+            "value": "App"
+          }
+        ],
+        "separator": ""
+      },
+      "replaces": "StarterApp",
+      "fileRename": "StarterApp"
+    },
+    "lowerName": {
+      "type": "derived",
+      "sourceVariable": "name",
+      "valueTransform": "lowerCase"
+    },
+    "web": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "ref",
+            "value": "lowerName"
+          },
+          {
+            "type": "const",
+            "value": "web"
+          }
+        ],
+        "separator": ""
+      },
+      "replaces": "starterweb",
+      "fileRename": "starterweb"
+    },
+    "android": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "ref",
+            "value": "lowerName"
+          },
+          {
+            "type": "const",
+            "value": "app"
+          }
+        ],
+        "separator": ""
+      },
+      "replaces": "starterapp",
+      "fileRename": "starterapp"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "**/.git/**",
+            "**/.vs/**",
+            "**/.idea/**",
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/artifacts/**",
+            "**/*.user",
+            "**/*.suo",
+            "**/.env",
+            "**/.env.*",
+            "**/secrets.json",
+            "**/*.pfx",
+            "**/*.p12",
+            "**/*.pem",
+            "**/*.key",
+            "**/*.keystore",
+            "**/*.jks",
+            "**/appsettings.*.local.json",
+            "**/Properties/PublishProfiles/**"
+          ]
+        }
+      ],
+      "copyOnly": [
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.ico",
+        "**/*.ttf",
+        "**/*.otf",
+        "**/*.woff2"
+      ]
+    }
+  ]
+}

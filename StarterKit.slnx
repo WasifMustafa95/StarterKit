@@ -13,7 +13,7 @@
     <Project Path="Presentation/StarterApp/StarterApp.csproj" Id="5a31bebd-aec1-4693-abd8-f5014f7807f5">
       <Deploy Solution="Debug|*" />
     </Project>
-    <Project Path="Presentation/StarterWeb/starterweb.esproj">
+    <Project Path="Presentation/starterweb/starterweb.esproj">
       <Build />
       <Deploy />
     </Project>
